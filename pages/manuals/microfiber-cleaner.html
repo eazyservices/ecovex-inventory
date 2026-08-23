@@ -407,8 +407,8 @@ footer{
 // ---------- Base per-litre reference values (derived from the 5L formula ÷ 5) ----------
 const base = {
   startWaterFrac: 0.66,
-  slesA: 60,        // ml/L, SLES 70%
-  slesB: 150,       // ml/L, SLES 28% alt
+  slesA: 150,       // g/L, SLES 28% Active (actually stocked)
+  slesB: 60,        // g/L, SLES 70% alt, if using a higher-strength drum instead
   capb: 40,         // ml/L
   edtaLo: 2.0, edtaHi: 2.4,   // g/L
   citricTrim: 5,    // g/L
@@ -435,7 +435,7 @@ function render(L){
   // ---- Ingredients table ----
   const rows = [
     ['Distilled / RO Water', `~${fmt(startWater)} ml to start, topped up to exactly ${fmt(total)} ml`, 'Base solvent'],
-    ['SLES 70%', `${fmt(base.slesA*L)} ml <span class="opt-tag">or ${fmt(base.slesB*L)} ml if 28% strength</span>`, 'Primary surfactant'],
+    ['SLES 28% Active', `${fmt(base.slesA*L)} g <span class="opt-tag">or ${fmt(base.slesB*L)} g if using 70% strength stock</span>`, 'Primary surfactant'],
     ['Cocamidopropyl Betaine (CAPB)', `${fmt(base.capb*L)} ml`, 'Co-surfactant — mildness, foam, salt curve'],
     ['Disodium EDTA', `${fmt(base.edtaLo*L)}–${fmt(base.edtaHi*L)} g`, 'Chelator — locks up hardness minerals'],
     ['Citric Acid (pH trim)', `${fmt(base.citricTrim*L)} g`, 'Mild acidity, pH correction'],
@@ -472,7 +472,7 @@ function render(L){
     ['Warm the water', `Warm ~${fmt(startWater)} ml distilled water to ~40°C in the mixing vessel.`, 'Paddle + thermometer', '3 min', '10–15 min', '40°C'],
     ['Dissolve the chelator', `Fully dissolve ${fmt(base.edtaLo*L)}–${fmt(base.edtaHi*L)} g EDTA (or the DIY citrate solution) before anything else goes in.`, 'Paddle', '3–4 min', '2 min', 'Clear'],
     ['Dissolve pH-trim citric acid', `Fully dissolve ${fmt(base.citricTrim*L)} g citric acid.`, 'Paddle', '2–3 min', '1 min', 'Clear'],
-    ['Add SLES', `Slowly add ${fmt(base.slesA*L)} ml SLES 70% down the vessel wall, stir gently one direction.`, 'Paddle', '4–5 min', '2 min', 'Uniform'],
+    ['Add SLES', `Slowly add ${fmt(base.slesA*L)} g SLES 28% Active down the vessel wall, stir gently one direction.`, 'Paddle', '4–5 min', '2 min', 'Uniform'],
     ['Add CAPB', `Add ${fmt(base.capb*L)} ml CAPB, stir gently.`, 'Paddle', '3 min', '1 min', 'Uniform'],
     ['Add glycerin', `Add ${fmt(base.glycerin*L)} ml glycerin, stir.`, 'Paddle', '2 min', '—', 'Uniform'],
     ['Add tea tree premix', `Pre-mix tea tree oil with ${fmt(base.poly20*L)} ml Polysorbate 20 in a small cup, then add to batch.`, 'Cup + paddle', '2 + 2 min', '—', 'No floating oil'],
