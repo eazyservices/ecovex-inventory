@@ -65,7 +65,10 @@ function renderStockTables() {
   const materialRows = reorderOnly ? materials.filter(m => m.status === 'Reorder') : materials;
   const solutionRows = reorderOnly ? solutions.filter(s => s.status === 'Reorder') : solutions;
 
-  html += `<div class="section-title">Materials Stock</div>`;
+  html += `<div class="row-actions" style="justify-content:space-between">
+    <div class="section-title" style="margin:0">Materials Stock</div>
+    <button class="btn secondary" id="download-materials-btn" type="button" style="padding:6px 12px;font-size:12px">⬇ Download CSV</button>
+  </div>`;
   if (materialRows.length === 0) {
     html += `<p class="empty">${reorderOnly ? 'No materials at or below reorder level right now.' : 'No materials yet.'}</p>`;
   } else {
@@ -77,7 +80,10 @@ function renderStockTables() {
     html += `</tbody></table>`;
   }
 
-  html += `<div class="section-title">Solutions Stock (Litres)</div>`;
+  html += `<div class="row-actions" style="justify-content:space-between">
+    <div class="section-title" style="margin:0">Solutions Stock (Litres)</div>
+    <button class="btn secondary" id="download-solutions-btn" type="button" style="padding:6px 12px;font-size:12px">⬇ Download CSV</button>
+  </div>`;
   if (solutionRows.length === 0) {
     html += `<p class="empty">${reorderOnly ? 'No solutions at or below reorder level right now.' : 'No solutions yet.'}</p>`;
   } else {
@@ -94,6 +100,22 @@ function renderStockTables() {
   document.getElementById('reorder-only-toggle').addEventListener('change', (e) => {
     reorderOnly = e.target.checked;
     renderStockTables();
+  });
+
+  document.getElementById('download-materials-btn').addEventListener('click', () => {
+    downloadCsv(
+      `materials-stock_${todayStr()}.csv`,
+      ['Item', 'Unit', 'Purchased', 'Issued', 'Available', 'Current Cost/Unit', 'Reorder Level', 'Status'],
+      materialRows.map(m => [m.material_name, m.unit, m.total_purchased, m.total_issued, m.available_stock, Number(m.current_unit_cost).toFixed(2), m.reorder_level, m.status])
+    );
+  });
+
+  document.getElementById('download-solutions-btn').addEventListener('click', () => {
+    downloadCsv(
+      `solutions-stock_${todayStr()}.csv`,
+      ['Solution', 'Bottle Size (ml)', 'Total In (L)', 'Issued (L)', 'Available (L)', 'Available (Bottles)', 'Current Cost/L', 'Reorder (L)', 'Status'],
+      solutionRows.map(s => [s.solution_name, s.bottle_size_ml, Number(s.total_in_l).toFixed(2), Number(s.total_issued_l).toFixed(2), Number(s.available_l).toFixed(2), s.available_bottles != null ? Number(s.available_bottles).toFixed(1) : '', Number(s.current_cost_per_litre).toFixed(2), s.reorder_level_l, s.status])
+    );
   });
 }
 

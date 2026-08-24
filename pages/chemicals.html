@@ -67,7 +67,10 @@ function renderStockTable() {
   const reorderCount = stockData.filter(c => c.status === 'Reorder').length;
   let html = reorderCount > 0 ? `<div class="msg error">⚠ ${reorderCount} chemical${reorderCount > 1 ? 's' : ''} at or below reorder level</div>` : '';
 
-  html += `<label class="filter-row"><input type="checkbox" id="reorder-only-toggle" ${reorderOnly ? 'checked' : ''}> Show only items needing reorder</label>`;
+  html += `<div class="row-actions" style="justify-content:space-between">
+    <label class="filter-row" style="margin:0"><input type="checkbox" id="reorder-only-toggle" ${reorderOnly ? 'checked' : ''}> Show only items needing reorder</label>
+    <button class="btn secondary" id="download-chemicals-btn" type="button" style="padding:6px 12px;font-size:12px">⬇ Download CSV</button>
+  </div>`;
 
   const rows = reorderOnly ? stockData.filter(c => c.status === 'Reorder') : stockData;
   if (rows.length === 0) {
@@ -87,6 +90,14 @@ function renderStockTable() {
     </tbody></table>`;
   }
   content.innerHTML = html;
+
+  document.getElementById('download-chemicals-btn').addEventListener('click', () => {
+    downloadCsv(
+      `chemicals-stock_${todayStr()}.csv`,
+      ['Chemical', 'Alt Name', 'Unit', 'Purchased', 'Used', 'Available', 'Avg Cost per kg/L', 'Reorder Level', 'Status'],
+      rows.map(c => [c.name, c.alt_name || '', c.unit, Number(c.total_purchased).toFixed(2), Number(c.total_used).toFixed(2), Number(c.available_qty).toFixed(2), (Number(c.avg_unit_cost) * 1000).toFixed(2), c.reorder_level, c.status])
+    );
+  });
 
   document.getElementById('reorder-only-toggle').addEventListener('change', (e) => {
     reorderOnly = e.target.checked;
