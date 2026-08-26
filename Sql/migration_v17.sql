@@ -40,21 +40,20 @@ create policy "Public read/write - chemical_stock_adjustments" on chemical_stock
 
 -- ---------- 3. chemical_stock view: add is_active, total_adjusted, and fold the adjustment into available_qty ----------
 -- CREATE OR REPLACE VIEW can only append new columns at the end, not
--- insert one (is_active) in the middle of the existing column list —
--- drop and recreate instead.
+-- insert one in the middle of the existing list — and dropping the
+-- view outright fails because formula_max_producible (migration_v12)
+-- is built on top of it. So every pre-existing column stays in its
+-- original name/position, and the two new ones (is_active,
+-- total_adjusted) are appended at the end instead.
 
-drop view if exists chemical_stock;
-
-create view chemical_stock as
+create or replace view chemical_stock as
 select
   c.id,
   c.name,
   c.alt_name,
   c.unit,
-  c.is_active,
   coalesce((select sum(cp.quantity) from chemical_purchases cp where cp.chemical_id = c.id), 0) as total_purchased,
   coalesce((select sum(cu.qty_used) from chemical_usage_log cu where cu.chemical_id = c.id), 0) as total_used,
-  coalesce((select sum(a.qty_delta) from chemical_stock_adjustments a where a.chemical_id = c.id), 0) as total_adjusted,
   coalesce((select sum(cp.quantity) from chemical_purchases cp where cp.chemical_id = c.id), 0)
     - coalesce((select sum(cu.qty_used) from chemical_usage_log cu where cu.chemical_id = c.id), 0)
     + coalesce((select sum(a.qty_delta) from chemical_stock_adjustments a where a.chemical_id = c.id), 0) as available_qty,
@@ -65,6 +64,8 @@ select
     - coalesce((select sum(cu.qty_used) from chemical_usage_log cu where cu.chemical_id = c.id), 0)
     + coalesce((select sum(a.qty_delta) from chemical_stock_adjustments a where a.chemical_id = c.id), 0))
     <= c.reorder_level
-  then 'Reorder' else 'OK' end as status
+  then 'Reorder' else 'OK' end as status,
+  c.is_active,
+  coalesce((select sum(a.qty_delta) from chemical_stock_adjustments a where a.chemical_id = c.id), 0) as total_adjusted
 from chemicals c
 order by c.name;
