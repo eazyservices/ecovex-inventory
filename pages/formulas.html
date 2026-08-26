@@ -63,6 +63,7 @@ let ingredientsByFormula = {}; // formula_id -> [{ chemical_id, qty_per_batch, c
 let chemCostById = {};        // chemical_id -> avg_unit_cost
 let expandedManageId = null;  // formula_id with Manage Ingredients open
 let expandedCalcId = null;    // formula_id with Cost Calculator open
+let expandedEditId = null;    // formula_id with Edit Details open
 let calcScale = {};           // formula_id -> current litres shown in its calculator
 
 async function init() {
@@ -172,6 +173,25 @@ function renderCostCalc(f) {
     </div>`;
 }
 
+function renderEditFormula(f) {
+  return `
+    <form class="cost-calc edit-formula-form" data-id="${f.id}">
+      <label>Formula Name<input type="text" name="name" value="${escapeHtml(f.name)}" required></label>
+      <label>Version<input type="text" name="version" value="${escapeHtml(f.version || '')}" placeholder="optional"></label>
+      <label>Base Batch Size (Litres) <span class="empty">(changing this after ingredients exist changes what their quantities mean — leave alone unless you're adjusting the ingredients to match)</span>
+        <input type="number" name="base_batch_litres" min="0.01" step="0.01" value="${f.base_batch_litres}" required>
+      </label>
+      <label>Notes<input type="text" name="notes" value="${escapeHtml(f.notes || '')}" placeholder="optional"></label>
+      <label>SOP link <span class="empty">(relative path like manuals/your-file.html, or a full URL — leave blank for none)</span>
+        <input type="text" name="manual_url" value="${escapeHtml(f.manual_url || '')}" placeholder="manuals/your-file.html">
+      </label>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn secondary" type="submit">Save</button>
+        <button class="btn secondary cancel-edit-formula" type="button" data-id="${f.id}">Cancel</button>
+      </div>
+    </form>`;
+}
+
 function renderManageIngredients(f) {
   const fIngredients = ingredientsByFormula[f.id] || [];
   return `
@@ -208,6 +228,7 @@ function renderCard(f) {
   const hasManual = !!f.manual_url;
   const isManaging = expandedManageId === f.id;
   const isCalcOpen = expandedCalcId === f.id;
+  const isEditing = expandedEditId === f.id;
 
   const inner = `
     <h3>${escapeHtml(f.solutions?.name || 'Unknown solution')}</h3>
@@ -218,9 +239,11 @@ function renderCard(f) {
     </div>
     ${hasManual ? `<div class="fc-sop-hint">📄 Click to view full SOP →</div>` : `<div class="fc-no-sop">No SOP linked yet</div>`}
     <div class="fc-actions">
+      <button type="button" class="btn secondary fc-edit" data-id="${f.id}">✏️ ${isEditing ? 'Hide Edit' : 'Edit'}</button>
       <button type="button" class="btn secondary fc-manage" data-id="${f.id}">⚙ ${isManaging ? 'Hide Ingredients' : 'Manage Ingredients'}</button>
       <button type="button" class="btn secondary fc-calc" data-id="${f.id}">🧮 ${isCalcOpen ? 'Hide Calculator' : 'Cost Calculator'}</button>
     </div>
+    ${isEditing ? renderEditFormula(f) : ''}
     ${isManaging ? renderManageIngredients(f) : ''}
     ${isCalcOpen ? renderCostCalc(f) : ''}
     <div class="fc-footer">
@@ -247,8 +270,40 @@ async function loadCards() {
 function wireCardActions(root) {
   // stop clicks on interactive controls from triggering the card-level SOP link —
   // preventDefault (not just stopPropagation) is required since these sit inside an <a>
-  root.querySelectorAll('.fc-manage, .fc-calc, .fc-archive, .cost-calc, table').forEach(el => {
+  root.querySelectorAll('.fc-manage, .fc-calc, .fc-edit, .fc-archive, .cost-calc, table').forEach(el => {
     el.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); });
+  });
+
+  root.querySelectorAll('.fc-edit').forEach(btn => {
+    btn.addEventListener('click', () => {
+      expandedEditId = expandedEditId === btn.dataset.id ? null : btn.dataset.id;
+      loadCards();
+    });
+  });
+
+  root.querySelectorAll('.cancel-edit-formula').forEach(btn => {
+    btn.addEventListener('click', () => { expandedEditId = null; loadCards(); });
+  });
+
+  root.querySelectorAll('.edit-formula-form').forEach(form => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const fd = new FormData(form);
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true; btn.textContent = 'Saving…';
+      const { error } = await db.from('formulas').update({
+        name: fd.get('name'),
+        version: fd.get('version') || null,
+        base_batch_litres: Number(fd.get('base_batch_litres')),
+        notes: fd.get('notes') || null,
+        manual_url: fd.get('manual_url') || null,
+      }).eq('id', form.dataset.id);
+      if (error) { showMsg(msg, 'error', error.message); btn.disabled = false; btn.textContent = 'Save'; return; }
+      showMsg(msg, 'success', 'Formula updated.');
+      expandedEditId = null;
+      loadAll();
+    });
   });
 
   root.querySelectorAll('.fc-manage').forEach(btn => {
