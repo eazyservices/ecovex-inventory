@@ -108,7 +108,7 @@ function renderStockTable() {
 async function renderPurchase() {
   const content = document.getElementById('content');
   const msg = document.getElementById('msg');
-  const { data: chemicals } = await db.from('chemicals').select('id,name,unit').order('name');
+  const { data: chemicals } = await db.from('chemicals').select('id,name,unit').eq('is_active', true).order('name');
 
   content.innerHTML = `<form class="card" id="chem-purchase-form">
     <label>Chemical
@@ -228,10 +228,17 @@ async function renderChemPriceHistory(chemicalId) {
   </td></tr>`;
 }
 
+let adjustingId = null;
+
 async function renderManage() {
   const content = document.getElementById('content');
   const msg = document.getElementById('msg');
-  const { data: chemicals } = await db.from('chemicals').select('*').order('name');
+  const [{ data: chemicals }, { data: stock }] = await Promise.all([
+    db.from('chemicals').select('*').eq('is_active', true).order('name'),
+    db.from('chemical_stock').select('id, available_qty'),
+  ]);
+  const availById = {};
+  (stock || []).forEach(s => { availById[s.id] = Number(s.available_qty); });
 
   let html = `<table><thead><tr><th>Name</th><th>Alt Name</th><th>Unit</th><th>Price per kg/L <span style="font-weight:400;text-transform:none">(≈ per g/ml)</span></th><th>Reorder Level</th><th></th></tr></thead><tbody>`;
   (chemicals || []).forEach(c => {
@@ -252,9 +259,23 @@ async function renderManage() {
         <td>${escapeHtml(c.name)}</td><td>${escapeHtml(c.alt_name || '—')}</td><td>${escapeHtml(c.unit)}</td><td>₹${(Number(c.current_unit_cost)*1000).toFixed(2)} <span class="empty">(≈₹${Number(c.current_unit_cost).toFixed(4)}/g or ml)</span></td><td>${c.reorder_level}</td>
         <td style="white-space:nowrap">
           <button class="btn secondary edit-chem" data-id="${c.id}" style="padding:4px 10px;font-size:12px">Edit</button>
+          <button class="btn secondary adjust-chem" data-id="${c.id}" style="padding:4px 10px;font-size:12px">Adjust Stock</button>
           <button class="btn secondary toggle-chem-history" data-id="${c.id}" style="padding:4px 10px;font-size:12px">${expandedChemHistoryId === c.id ? 'Hide' : 'Price History'}</button>
+          <button class="btn secondary archive-chem" data-id="${c.id}" style="padding:4px 10px;font-size:12px">Mark Inactive</button>
         </td>
       </tr>`;
+      if (adjustingId === c.id) {
+        const current = availById[c.id] != null ? availById[c.id] : 0;
+        html += `<tr class="adjust-row" data-id="${c.id}"><td colspan="6" style="padding:12px 10px;background:var(--paper)">
+          <form class="inline-form adjust-stock-form" data-id="${c.id}" data-current="${current}">
+            <div class="empty">Current available (from purchases &minus; used): <strong>${current.toFixed(2)} ${escapeHtml(c.unit)}</strong></div>
+            <label>Correct available quantity<input type="number" name="new_qty" step="0.001" value="${current.toFixed(3)}" required style="width:130px"></label>
+            <label>Reason<input type="text" name="reason" placeholder="e.g. physical recount" style="width:220px"></label>
+            <button class="btn secondary" type="submit">Save Adjustment</button>
+            <button class="btn secondary cancel-adjust" type="button" data-id="${c.id}">Cancel</button>
+          </form>
+        </td></tr>`;
+      }
       if (expandedChemHistoryId === c.id) {
         html += `<tr class="chem-history-placeholder" data-id="${c.id}"><td colspan="6"><p class="empty">Loading…</p></td></tr>`;
       }
@@ -270,6 +291,10 @@ async function renderManage() {
     <label>Reorder Level<input type="number" name="reorder_level" min="0" step="0.01" value="0" required></label>
     <button class="btn" type="submit">Add Chemical</button>
   </form>`;
+
+  html += `<div class="section-title">🗄 Archived Chemicals</div>
+  <button class="btn secondary" id="toggle-archived-chem-btn" type="button" style="margin-bottom:14px">Show Archived</button>
+  <div id="archived-chem-list" style="display:none"></div>`;
 
   content.innerHTML = html;
 
@@ -298,6 +323,45 @@ async function renderManage() {
     renderManage();
   }));
 
+  content.querySelectorAll('.adjust-chem').forEach(btn => btn.addEventListener('click', () => {
+    adjustingId = adjustingId === btn.dataset.id ? null : btn.dataset.id;
+    renderManage();
+  }));
+  content.querySelectorAll('.cancel-adjust').forEach(btn => btn.addEventListener('click', () => { adjustingId = null; renderManage(); }));
+  content.querySelectorAll('.adjust-stock-form').forEach(form => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const newQty = Number(fd.get('new_qty'));
+      const current = Number(form.dataset.current);
+      const delta = newQty - current;
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true; btn.textContent = 'Saving…';
+      if (Math.abs(delta) < 0.0005) {
+        btn.disabled = false; btn.textContent = 'Save Adjustment';
+        showMsg(msg, 'success', 'No change — already matches.');
+        adjustingId = null; renderManage();
+        return;
+      }
+      const { error } = await db.from('chemical_stock_adjustments').insert({
+        chemical_id: form.dataset.id,
+        qty_delta: delta,
+        reason: fd.get('reason') || null,
+      });
+      if (error) { showMsg(msg, 'error', error.message); btn.disabled = false; btn.textContent = 'Save Adjustment'; return; }
+      showMsg(msg, 'success', `Adjustment logged: ${delta > 0 ? '+' : ''}${delta.toFixed(3)}.`);
+      adjustingId = null;
+      renderManage();
+    });
+  });
+
+  content.querySelectorAll('.archive-chem').forEach(btn => btn.addEventListener('click', async () => {
+    const { error } = await db.from('chemicals').update({ is_active: false }).eq('id', btn.dataset.id);
+    if (error) return showMsg(msg, 'error', error.message);
+    showMsg(msg, 'success', 'Chemical marked inactive — see Archived Chemicals below.');
+    renderManage();
+  }));
+
   document.getElementById('new-chem-form').addEventListener('submit', async (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
@@ -314,6 +378,55 @@ async function renderManage() {
     showMsg(msg, 'success', 'Chemical added.');
     e.target.reset();
     renderManage();
+  });
+
+  document.getElementById('toggle-archived-chem-btn').addEventListener('click', () => {
+    const box = document.getElementById('archived-chem-list');
+    const showing = box.style.display !== 'none';
+    box.style.display = showing ? 'none' : '';
+    document.getElementById('toggle-archived-chem-btn').textContent = showing ? 'Show Archived' : 'Hide Archived';
+    if (!showing) loadArchivedChemicals();
+  });
+}
+
+async function loadArchivedChemicals() {
+  const el = document.getElementById('archived-chem-list');
+  const msg = document.getElementById('msg');
+  const { data: chemicals, error } = await db.from('chemicals').select('*').eq('is_active', false).order('name');
+  if (error) { showMsg(el, 'error', error.message); return; }
+  if (!chemicals || chemicals.length === 0) { el.innerHTML = '<p class="empty">No archived chemicals.</p>'; return; }
+
+  el.innerHTML = chemicals.map(c => `
+    <div class="card-box" data-id="${c.id}">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <strong>${escapeHtml(c.name)}</strong>${c.alt_name ? ` — <em>${escapeHtml(c.alt_name)}</em>` : ''}
+          <div class="empty">Unit: ${escapeHtml(c.unit)} · Reorder level: ${c.reorder_level}</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn secondary reactivate-chem" data-id="${c.id}" type="button">Mark Active</button>
+          <button class="btn danger delete-chem" data-id="${c.id}" type="button">Delete</button>
+        </div>
+      </div>
+    </div>`).join('');
+
+  el.querySelectorAll('.reactivate-chem').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const { error } = await db.from('chemicals').update({ is_active: true }).eq('id', btn.dataset.id);
+      if (error) return showMsg(msg, 'error', error.message);
+      showMsg(msg, 'success', 'Chemical reactivated.');
+      renderManage();
+    });
+  });
+
+  el.querySelectorAll('.delete-chem').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      if (!confirm('Permanently delete this chemical? This only works if it has no purchase, usage, or formula history — otherwise it will be blocked.')) return;
+      const { error } = await db.from('chemicals').delete().eq('id', btn.dataset.id);
+      if (error) return showMsg(msg, 'error', 'Could not delete — it likely still has purchase, usage, or formula history: ' + error.message);
+      showMsg(msg, 'success', 'Chemical deleted.');
+      loadArchivedChemicals();
+    });
   });
 }
 

@@ -67,7 +67,7 @@ let calcScale = {};           // formula_id -> current litres shown in its calcu
 
 async function init() {
   await refreshSolutionDropdown();
-  const { data: c } = await db.from('chemicals').select('id,name,unit').order('name');
+  const { data: c } = await db.from('chemicals').select('id,name,unit').eq('is_active', true).order('name');
   chemicals = c || [];
   await loadAll();
 }
