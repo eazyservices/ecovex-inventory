@@ -24,6 +24,7 @@
     <button data-mode="stock" class="active">Stock</button>
     <button data-mode="purchase">Log Purchase / Opening Stock</button>
     <button data-mode="manage">Manage Chemicals</button>
+    <button data-mode="usedin">Where Used</button>
   </div>
   <div id="msg"></div>
   <div id="content"><p class="empty">Loading…</p></div>
@@ -50,6 +51,7 @@ async function render() {
   if (mode === 'stock') return renderStock();
   if (mode === 'purchase') return renderPurchase();
   if (mode === 'manage') return renderManage();
+  if (mode === 'usedin') return renderUsedIn();
 }
 
 async function renderStock() {
@@ -427,6 +429,59 @@ async function loadArchivedChemicals() {
       showMsg(msg, 'success', 'Chemical deleted.');
       loadArchivedChemicals();
     });
+  });
+}
+
+let usedInChemicals = null; // cached chemical list for the dropdown
+
+async function renderUsedIn() {
+  const content = document.getElementById('content');
+  const msg = document.getElementById('msg');
+
+  if (!usedInChemicals) {
+    const { data, error } = await db.from('chemicals').select('id,name,unit,is_active').order('name');
+    if (error) { showMsg(content, 'error', error.message); return; }
+    usedInChemicals = data || [];
+  }
+
+  content.innerHTML = `
+    <p class="empty" style="margin-bottom:12px">Pick a chemical to see every formula that uses it and how much per batch — handy before you archive or delete one, or when a chemical's running low and you need to know what it'll affect.</p>
+    <form class="card" id="usedin-form" style="margin-bottom:20px">
+      <label>Chemical
+        <select name="chemical_id" required>
+          <option value="">Select chemical…</option>
+          ${usedInChemicals.map(c => `<option value="${c.id}">${escapeHtml(c.name)}${c.is_active ? '' : ' (archived)'}</option>`).join('')}
+        </select>
+      </label>
+    </form>
+    <div id="usedin-result"></div>
+  `;
+
+  document.getElementById('usedin-form').querySelector('select').addEventListener('change', async (e) => {
+    const chemicalId = e.target.value;
+    const resultBox = document.getElementById('usedin-result');
+    if (!chemicalId) { resultBox.innerHTML = ''; return; }
+    resultBox.innerHTML = '<p class="empty">Loading…</p>';
+
+    const { data, error } = await db.from('formula_ingredients')
+      .select('qty_per_batch, notes, formulas(name, version, is_active, base_batch_litres, solutions(name))')
+      .eq('chemical_id', chemicalId);
+    if (error) { showMsg(resultBox, 'error', error.message); return; }
+
+    if (!data || data.length === 0) {
+      resultBox.innerHTML = '<p class="empty">Not used in any formula right now.</p>';
+      return;
+    }
+
+    const chem = usedInChemicals.find(c => c.id === chemicalId);
+    resultBox.innerHTML = `<table><thead><tr><th>Solution</th><th>Formula</th><th>Qty per batch</th><th>Status</th></tr></thead><tbody>
+      ${data.map(i => `<tr>
+        <td>${escapeHtml(i.formulas?.solutions?.name || 'Unknown solution')}</td>
+        <td>${escapeHtml(i.formulas?.name || 'Unknown formula')}${i.formulas?.version ? ` <span class="empty">· ${escapeHtml(i.formulas.version)}</span>` : ''}</td>
+        <td>${i.qty_per_batch} ${escapeHtml(chem?.unit || '')} per ${i.formulas?.base_batch_litres ?? '?'}L batch</td>
+        <td><span class="badge ${i.formulas?.is_active ? 'ok' : 'muted'}">${i.formulas?.is_active ? '✔ Active' : '🗄 Archived'}</span></td>
+      </tr>`).join('')}
+      </tbody></table>`;
   });
 }
 
