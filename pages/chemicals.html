@@ -54,7 +54,7 @@ async function render() {
 
 async function renderStock() {
   const content = document.getElementById('content');
-  const { data, error } = await db.from('chemical_stock').select('*');
+  const { data, error } = await db.from('chemical_stock').select('*').eq('is_active', true);
   if (error) { showMsg(content, 'error', error.message); return; }
   stockData = data || [];
   renderStockTable();

@@ -50,7 +50,7 @@ async function loadChemicalsStock() {
   if (error) { showMsg(box, 'error', error.message); return; }
   if (!data || data.length === 0) { box.innerHTML = '<p class="empty">No chemicals yet. Add some under <a href="chemicals.html">Chemicals</a>.</p>'; return; }
 
-  const reorderCount = data.filter(c => c.status === 'Reorder').length;
+  const reorderCount = data.filter(c => c.status === 'Reorder' && c.is_active).length;
   box.innerHTML = (reorderCount > 0 ? `<div class="msg error">⚠ ${reorderCount} chemical${reorderCount > 1 ? 's' : ''} at or below reorder level</div>` : `<div class="msg success">✔ All chemical stock levels OK</div>`)
     + `<p class="empty">View full chemical stock, log purchases, or manage chemicals under <a href="chemicals.html">Chemicals →</a></p>`;
 

@@ -40,12 +40,12 @@ async function loadCounts() {
   const [{ data: materials }, { data: solutions }, { data: chemicals }] = await Promise.all([
     db.from('stock_materials').select('status'),
     db.from('stock_solutions').select('status'),
-    db.from('chemical_stock').select('status'),
+    db.from('chemical_stock').select('status, is_active'),
   ]);
 
   const materialReorder = (materials || []).filter(m => m.status === 'Reorder').length
     + (solutions || []).filter(s => s.status === 'Reorder').length;
-  const chemReorder = (chemicals || []).filter(c => c.status === 'Reorder').length;
+  const chemReorder = (chemicals || []).filter(c => c.status === 'Reorder' && c.is_active).length;
 
   const mEl = document.getElementById('material-count');
   mEl.textContent = materialReorder > 0 ? `⚠ ${materialReorder} item${materialReorder > 1 ? 's' : ''} need reorder` : '✔ Stock levels OK';
