@@ -39,8 +39,13 @@ drop policy if exists "Public read/write - chemical_stock_adjustments" on chemic
 create policy "Public read/write - chemical_stock_adjustments" on chemical_stock_adjustments for all using (true) with check (true);
 
 -- ---------- 3. chemical_stock view: add is_active, total_adjusted, and fold the adjustment into available_qty ----------
+-- CREATE OR REPLACE VIEW can only append new columns at the end, not
+-- insert one (is_active) in the middle of the existing column list —
+-- drop and recreate instead.
 
-create or replace view chemical_stock as
+drop view if exists chemical_stock;
+
+create view chemical_stock as
 select
   c.id,
   c.name,
