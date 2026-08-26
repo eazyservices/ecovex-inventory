@@ -13,8 +13,8 @@
 -- - "Vegetable Glycerine 99%" maps to the existing 'Vegetable
 --   Glycerin' chemical (added for Microfiber Cleaner), not the
 --   plain 'Glycerin (99.5%)'.
--- - CAPB: this formula specs 35% active; your stocked CAPB is
---   tracked around 30%. Reused rather than split — it's a
+-- - CAPB: this formula specs 35% active, your stocked CAPB is
+--   tracked around 30%. Reused rather than split - it's a
 --   small-dose (1% w/w) secondary co-surfactant, not a primary
 --   active — but flagged on the ingredient row for visibility.
 -- - Three new chemicals: Sodium PCA, Aloe Vera Extract, and the
