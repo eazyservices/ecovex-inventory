@@ -213,6 +213,7 @@ button.btn.danger { background: var(--amber-tint); color: var(--amber); }
 .formula-card .fc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .formula-card .fc-footer { display: flex; justify-content: flex-end; margin-top: 10px; }
 .formula-card .fc-footer button { padding: 3px 8px; font-size: 11px; }
+.formula-card:has(.cost-calc) { grid-column: 1 / -1; }
 
 /* ---------- cost calculator ---------- */
 .cost-calc { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); }

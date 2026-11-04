@@ -158,6 +158,19 @@ function renderCostCalc(f) {
   const total = ingredientCostAt(f.id, f.base_batch_litres, scale);
   const perLitre = scale > 0 ? total / scale : 0;
 
+  const factor = f.base_batch_litres > 0 ? scale / f.base_batch_litres : 0;
+  const fmtQty = n => Number(n.toFixed(2)).toLocaleString('en-IN');
+  const rows = (ingredientsByFormula[f.id] || []).slice().sort((a, b) => b.qty_per_batch - a.qty_per_batch);
+  const qtyTable = rows.length ? `
+      <table style="margin-top:12px"><thead><tr><th>Chemical</th><th>Quantity for ${fmtQty(Number(scale))} L</th><th>Unit</th><th>Cost</th></tr></thead><tbody>
+        ${rows.map(i => `<tr>
+          <td>${escapeHtml(i.chemicals?.name || 'unknown')}</td>
+          <td><strong>${fmtQty(i.qty_per_batch * factor)}</strong></td>
+          <td>${escapeHtml(i.chemicals?.unit || '')}</td>
+          <td>₹${(i.qty_per_batch * factor * (chemCostById[i.chemical_id] || 0)).toFixed(2)}</td>
+        </tr>`).join('')}
+      </tbody></table>` : '';
+
   return `
     <div class="cost-calc" data-formula-id="${f.id}">
       <div class="cost-calc-scale">
@@ -169,7 +182,8 @@ function renderCostCalc(f) {
         <div class="ccr-item"><div class="ccr-label">Total ingredient cost</div><div class="ccr-value">₹${total.toFixed(2)}</div></div>
         <div class="ccr-item"><div class="ccr-label">Cost per litre</div><div class="ccr-value">₹${perLitre.toFixed(2)}</div></div>
       </div>
-      <p class="empty">Estimate only — based on current chemical stock's weighted-average cost. Real logged batches may use q.s./range ingredients slightly differently.</p>
+      ${qtyTable}
+      <p class="empty">Quantities scale from the formula's base batch. Cost is an estimate based on current chemical cost. pH-trim, optional and colour-drop items are not tracked here, so real batches may differ slightly.</p>
     </div>`;
 }
 
@@ -241,7 +255,7 @@ function renderCard(f) {
     <div class="fc-actions">
       <button type="button" class="btn secondary fc-edit" data-id="${f.id}">✏️ ${isEditing ? 'Hide Edit' : 'Edit'}</button>
       <button type="button" class="btn secondary fc-manage" data-id="${f.id}">⚙ ${isManaging ? 'Hide Ingredients' : 'Manage Ingredients'}</button>
-      <button type="button" class="btn secondary fc-calc" data-id="${f.id}">🧮 ${isCalcOpen ? 'Hide Calculator' : 'Cost Calculator'}</button>
+      <button type="button" class="btn secondary fc-calc" data-id="${f.id}">🧮 ${isCalcOpen ? 'Hide Calculator' : 'Batch Calculator'}</button>
     </div>
     ${isEditing ? renderEditFormula(f) : ''}
     ${isManaging ? renderManageIngredients(f) : ''}

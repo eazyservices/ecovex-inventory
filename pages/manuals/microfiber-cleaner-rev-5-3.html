@@ -1,0 +1,516 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<div style="padding:8px 20px;background:#fff"><a href="../formulas.html" style="font:12px Arial,Helvetica,sans-serif;color:#5b6770;text-decoration:none;">&larr; Back to Formulas</a></div>
+<title>Microfiber Cleaner Rev 5.3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B2036;
+  --navy-2:#12304D;
+  --paper:#F8F5EE;
+  --paper-2:#F1ECE0;
+  --ink:#1D1A14;
+  --ink-soft:#5B564A;
+  --gold:#B78A2E;
+  --gold-soft:#E3CE9C;
+  --sage:#3F6656;
+  --sage-soft:#DCE7DF;
+  --rust:#9B3A26;
+  --rust-soft:#F3DDD5;
+  --line:#DCD5C4;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding-block:0 80px;padding-left:20px;padding-right:20px;}
+
+header.top{background:var(--navy);color:var(--paper);padding-block:36px 0;padding-left:20px;padding-right:20px;}
+.top-inner{max-width:920px;margin:0 auto;}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-soft);margin:0 0 10px;}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4vw,42px);margin:0 0 6px;letter-spacing:-0.01em;text-wrap:balance;}
+.subtitle{color:#C7D2DC;font-size:15px;margin:0 0 18px;max-width:620px;}
+.rev-flag{
+  display:inline-flex;align-items:center;gap:8px;background:rgba(183,138,46,0.18);
+  border:1px solid rgba(227,206,156,0.35);color:var(--gold-soft);
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;
+  padding:6px 12px;border-radius:6px;margin:0 0 22px;
+}
+.rev-flag b{color:#fff;font-weight:600;}
+
+.sel-label{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#8FA3B4;margin:0 0 7px;}
+.selector{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+.qty-btn{
+  flex:1 1 86px;position:relative;background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.16);border-radius:8px;color:#C7D2DC;
+  font-family:var(--mono);font-size:14px;padding:13px 8px 28px;cursor:pointer;
+  transition:background .15s ease,color .15s ease;text-align:center;
+}
+.qty-btn .n{display:block;font-size:22px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums;}
+.qty-btn .u{display:block;font-size:11px;letter-spacing:.08em;opacity:.7;margin-top:2px;}
+.qty-btn:hover{background:rgba(255,255,255,0.08);}
+.qty-btn:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px;}
+.qty-btn[aria-pressed="true"]{background:var(--paper);color:var(--navy);border-color:var(--paper);}
+.qty-btn[aria-pressed="true"] .n{color:var(--navy);}
+.qty-btn[aria-pressed="true"] .u{color:var(--ink-soft);}
+.fill-mark{position:absolute;left:14px;right:14px;bottom:10px;height:4px;border-radius:2px;background:rgba(255,255,255,0.15);overflow:hidden;}
+.fill-mark i{display:block;height:100%;background:var(--gold);width:var(--fill,20%);}
+.qty-btn[aria-pressed="true"] .fill-mark{background:rgba(11,32,54,0.12);}
+.qty-btn[aria-pressed="true"] .fill-mark i{background:var(--navy);}
+
+.grade-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px;}
+.grade-btn{
+  flex:1 1 150px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.16);
+  border-radius:8px;color:#C7D2DC;font-family:var(--sans);font-size:12.5px;
+  padding:10px 12px;cursor:pointer;text-align:left;transition:background .15s ease;
+}
+.grade-btn b{display:block;font-family:var(--mono);font-size:12px;color:#fff;margin-bottom:2px;}
+.grade-btn span{display:block;font-size:11px;opacity:.65;}
+.grade-btn:hover{background:rgba(255,255,255,0.08);}
+.grade-btn:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px;}
+.grade-btn[aria-pressed="true"]{background:var(--paper);color:var(--navy);border-color:var(--paper);}
+.grade-btn[aria-pressed="true"] b{color:var(--navy);}
+.grade-btn[aria-pressed="true"] span{color:var(--ink-soft);}
+
+.glance{background:var(--paper);border-bottom:1px solid var(--line);padding-block:18px 20px;padding-left:20px;padding-right:20px;}
+.glance-inner{max-width:920px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+.glance-item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+.glance-item .label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-bottom:4px;}
+.glance-item .value{font-family:var(--mono);font-size:17px;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums;}
+.glance-item .value small{font-family:var(--sans);font-weight:500;font-size:12px;color:var(--ink-soft);}
+@media (max-width:640px){.glance-inner{grid-template-columns:repeat(2,1fr);}}
+
+main{padding-top:32px;}
+section{margin-bottom:44px;}
+.sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;border-bottom:2px solid var(--navy);padding-bottom:8px;}
+.sec-num{font-family:var(--mono);color:var(--gold);font-size:13px;font-weight:600;}
+h2{font-family:var(--serif);font-size:22px;font-weight:600;margin:0;color:var(--navy);text-wrap:balance;}
+h3{font-family:var(--sans);font-size:14px;font-weight:700;color:var(--navy);margin:22px 0 8px;}
+.sec-note{font-size:13px;color:var(--ink-soft);margin:-6px 0 16px;}
+p{margin:0 0 10px;}
+
+.tbl-scroll{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:min(100%,520px);}
+th{text-align:left;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);padding:8px 10px;border-bottom:1px solid var(--navy);vertical-align:bottom;}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top;}
+tbody tr:last-child td{border-bottom:none;}
+.amt{font-family:var(--mono);font-weight:600;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums;}
+.opt-tag{display:inline-block;font-family:var(--mono);font-size:10px;color:var(--sage);background:var(--sage-soft);padding:2px 6px;border-radius:4px;margin-left:6px;letter-spacing:.03em;}
+.new-tag{display:inline-block;font-family:var(--mono);font-size:10px;color:var(--gold);background:#F6EDD9;padding:2px 6px;border-radius:4px;margin-left:6px;letter-spacing:.03em;}
+tr.total-row td{border-top:2px solid var(--navy);border-bottom:none;font-weight:700;background:var(--paper-2);}
+tr.hec-row td{background:#F9F1DF;}
+
+.steps{display:flex;flex-direction:column;}
+.step{display:grid;grid-template-columns:40px 1fr;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);}
+.step:last-child{border-bottom:none;}
+.step-num{font-family:var(--serif);font-size:22px;font-weight:600;-webkit-text-stroke:1px var(--gold);color:transparent;font-variant-numeric:tabular-nums;}
+.step-body p{margin:0 0 6px;font-size:14.5px;}
+.step-meta{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);}
+.step-meta b{color:var(--navy);}
+.target-chip{display:inline-block;font-family:var(--mono);font-size:11px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-soft);padding:2px 8px;border-radius:20px;}
+.step.critical{background:linear-gradient(90deg,rgba(155,58,38,0.05),transparent 60%);}
+.step.critical .step-num{-webkit-text-stroke:1px var(--rust);}
+.step.hec{background:linear-gradient(90deg,rgba(183,138,46,0.09),transparent 60%);}
+
+.dose-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+@media (max-width:700px){.dose-grid{grid-template-columns:1fr;}}
+.dose-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;}
+.dose-card h4{font-family:var(--serif);font-size:16px;margin:0 0 6px;color:var(--navy);font-weight:600;}
+.dose-card .big{font-family:var(--mono);font-size:20px;font-weight:600;color:var(--gold);margin-bottom:4px;font-variant-numeric:tabular-nums;}
+.dose-card p{font-size:12.5px;color:var(--ink-soft);margin:0;}
+
+.trouble-row{display:grid;grid-template-columns:1fr 1.4fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);}
+.trouble-row:last-child{border-bottom:none;}
+.trouble-row .prob{font-size:13.5px;font-weight:600;color:var(--rust);}
+.trouble-row .sol{font-size:13.5px;color:var(--ink);}
+@media (max-width:600px){.trouble-row{grid-template-columns:1fr;gap:4px;}}
+
+.compact-list{margin:0;padding-left:0;list-style:none;font-size:13.5px;}
+.compact-list li{padding:8px 0 8px 20px;border-bottom:1px solid var(--line);position:relative;}
+.compact-list li:last-child{border-bottom:none;}
+.compact-list li:before{content:"—";position:absolute;left:0;top:8px;color:var(--gold);font-weight:700;}
+
+.warn-box{background:var(--rust-soft);border:1px solid #E0BBAE;border-radius:10px;padding:14px 16px;font-size:13px;color:#5E2314;margin-top:14px;}
+.warn-box b{color:var(--rust);}
+.note-box{background:var(--sage-soft);border:1px solid #BCD2C3;border-radius:10px;padding:14px 16px;font-size:13px;color:#22422F;margin-top:14px;}
+.note-box b{color:var(--sage);}
+.gold-box{background:#F9F1DF;border:1px solid var(--gold-soft);border-radius:10px;padding:14px 16px;font-size:13px;color:#4A3818;margin-top:14px;}
+.gold-box b{color:var(--gold);}
+
+details{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;}
+details summary{cursor:pointer;font-family:var(--mono);font-size:12.5px;color:var(--navy);font-weight:600;}
+details summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+details[open] summary{margin-bottom:10px;}
+details p,details li,details td{font-size:13px;color:var(--ink-soft);}
+
+footer{text-align:center;font-family:var(--mono);font-size:11px;color:var(--ink-soft);padding-top:20px;border-top:1px solid var(--line);}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
+</style>
+
+<header class="top">
+  <div class="top-inner">
+    <p class="eyebrow">Ecovex · Eazy Services — Rev 5.3 · Make Today</p>
+    <h1>Microfiber Cleaner<br>Master Batch Manual</h1>
+    <p class="subtitle">Thickened with HEC to pour like a normal laundry liquid. Everything weighed, nothing titrated. HEC is now set to the grade you tested — pick your batch size and every quantity updates.</p>
+    <p class="rev-flag"><b>Supersedes Rev 5.2.</b> HEC at your tested dose · pH 8.2–8.5 · <b>4-week use-by, no preservative</b></p>
+
+    <p class="sel-label">Batch size</p>
+    <div class="selector" id="selector" role="group" aria-label="Batch size">
+      <button type="button" class="qty-btn" data-kg="1" aria-pressed="true"><span class="n">1</span><span class="u">KG</span><span class="fill-mark" style="--fill:20%"><i></i></span></button>
+      <button type="button" class="qty-btn" data-kg="2" aria-pressed="false"><span class="n">2</span><span class="u">KG</span><span class="fill-mark" style="--fill:40%"><i></i></span></button>
+      <button type="button" class="qty-btn" data-kg="3" aria-pressed="false"><span class="n">3</span><span class="u">KG</span><span class="fill-mark" style="--fill:60%"><i></i></span></button>
+      <button type="button" class="qty-btn" data-kg="5" aria-pressed="false"><span class="n">5</span><span class="u">KG</span><span class="fill-mark" style="--fill:100%"><i></i></span></button>
+    </div>
+
+    <p class="sel-label">HEC dose — your tested grade is pre-selected</p>
+    <div class="grade-row" id="grades" role="group" aria-label="HEC viscosity grade">
+      <button type="button" class="grade-btn" data-g="you" aria-pressed="true"><b>YOUR HEC — TESTED</b><span>Start here · 0.90%</span></button>
+      <button type="button" class="grade-btn" data-g="hh" aria-pressed="false"><b>HHR · HHX · 100,000</b><span>Very high viscosity · 0.60%</span></button>
+      <button type="button" class="grade-btn" data-g="h" aria-pressed="false"><b>HR · HBR · 60–80,000</b><span>High viscosity · 0.80%</span></button>
+      <button type="button" class="grade-btn" data-g="g" aria-pressed="false"><b>GR · 30,000</b><span>Medium viscosity · 1.30%</span></button>
+      <button type="button" class="grade-btn" data-g="m" aria-pressed="false"><b>MR · 10,000</b><span>Low–medium · 2.20%</span></button>
+      <button type="button" class="grade-btn" data-g="l" aria-pressed="false"><b>LR · low</b><span>Low viscosity · 3.20%</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="glance">
+  <div class="glance-inner">
+    <div class="glance-item"><div class="label">Batch yield</div><div class="value" id="g-yield">—</div></div>
+    <div class="glance-item"><div class="label">HEC in this batch</div><div class="value" id="g-hec">—</div></div>
+    <div class="glance-item"><div class="label">Active prep time</div><div class="value" id="g-active">—</div></div>
+    <div class="glance-item"><div class="label">Vessel size needed</div><div class="value" id="g-vessel">—</div></div>
+  </div>
+</div>
+
+<div class="wrap">
+<main>
+
+  <section id="sec-changes">
+    <div class="sec-head"><span class="sec-num">01</span><h2>What Changed</h2></div>
+    <p class="sec-note">Rev 5.3 is Rev 5.2 with the HEC dose fixed from your bench test and the preservative question settled. Everything below describes the HEC change itself, which came in at Rev 5.2 — formula, pH, actives and dosing are unchanged from Rev 5.1, so cleaning performance is the same.</p>
+    <p><strong>HEC — hydroxyethyl cellulose — replaces the salt as the thickener.</strong> It is a nonionic cellulose ether that builds viscosity by hydrating into the water phase, not by interacting with the surfactant micelles. That difference is the whole point.</p>
+
+    <h3>Why not just add salt back</h3>
+    <p>Because Rev 5.1 already contains about 4% sodium citrate, and in sodium terms that is roughly equivalent to 3% salt already dissolved in the batch. The salt curve has a peak and then falls away sharply on the far side — and the citrate has very likely already carried this formula past that peak. Adding sodium chloride would most likely make it <em>thinner</em>, not thicker.</p>
+    <p>Rev 5.0 had no citrate in it, which is why the salt curve worked there. The moment the builder went in, that route closed.</p>
+
+    <h3>What HEC gives you that salt never did</h3>
+    <ul class="compact-list">
+      <li><strong>A fixed quantity, not a titration.</strong> You weigh it in like any other ingredient. No pour test, no judgement call, no stopping point to find.</li>
+      <li><strong>No irreversible overshoot.</strong> Too thick is corrected by adding water. The salt curve could not be walked back once you passed the peak.</li>
+      <li><strong>Temperature-stable.</strong> Salt-thickened products go thin in summer and stiff in winter. HEC barely moves.</li>
+      <li><strong>Reproducible between operators.</strong> Which is the actual reason this matters when the team is making it rather than you.</li>
+    </ul>
+
+    <div class="note-box"><b>Cost:</b> HEC adds about ₹3.00 per kg of product, taking Rev 5.2 to roughly ₹24.60/kg. Still below Rev 5.0's ₹28.35, and with 25% more active surfactant in it.</div>
+  </section>
+
+  <section id="sec-grade">
+    <div class="sec-head"><span class="sec-num">02</span><h2>Your HEC Dose</h2></div>
+    <p class="sec-note">Set from your own bench test, not from a grade table. Start at 0.90% and correct down with water if needed.</p>
+    <p>Your 1 g HEC in 99 g water came out between a ribboning gel and honey. That places your material between the HHR and HR grades — high viscosity, towards the top of the range. <strong>The button is pre-set to 0.90% and every quantity on this page follows it.</strong></p>
+    <p>Why 0.90% rather than the 1.00% you tested: a 1% HEC solution in <em>plain water</em> is not the same as 1% in the finished formula. The surfactants and the 4% sodium citrate both pull the viscosity down a little, but the surfactant system adds some body of its own. Net, 0.90% should land close to the consistency you liked. Expect to fine-tune on the first batch and then lock the number.</p>
+    <div class="warn-box"><b>One caution on going as thick as honey.</b> You originally asked for Surf Excel Matic consistency, and the 1% gel you tested is noticeably thicker than that. Thicker looks better in the bottle, but it disperses more slowly — and a product that does not break up fast enough leaves gel on the cloth in a short cycle, which is detergent residue. <strong>Run the dispersion check in section 06 before you settle on the number.</strong> If a teaspoon in 500 ml of cold water leaves blobs after 30 seconds, thin it down regardless of how good it looks.</div>
+
+    <details>
+      <summary>The grade table, for reference or a different batch of HEC</summary>
+      <p>If you ever buy HEC from another supplier, repeat the test: 1.0 g of HEC into 99 g of warm RO water, sprinkled in while stirring briskly. Add a pinch of baking soda — about 0.2 g — to push the pH up and trigger hydration. Stir a minute, leave it 30 minutes, then look at it.</p>
+      <table>
+        <thead><tr><th>What the 1% solution looks like</th><th>Grade</th><th>Use in the batch</th></tr></thead>
+        <tbody>
+          <tr><td>A clear gel that ribbons off a spoon and holds briefly</td><td>Very high (HHR / 100,000)</td><td class="amt">0.60%</td></tr>
+          <tr><td>Thick like honey, flows steadily</td><td>High (HR / 60–80,000)</td><td class="amt">0.80%</td></tr>
+          <tr><td>Like thin syrup, noticeably viscous</td><td>Medium (GR / 30,000)</td><td class="amt">1.30%</td></tr>
+          <tr><td>Slightly thicker than water</td><td>Low–medium (MR / 10,000)</td><td class="amt">2.20%</td></tr>
+          <tr><td>Barely different from water</td><td>Low (LR)</td><td class="amt">3.20%</td></tr>
+        </tbody>
+      </table>
+    </details>
+
+    <div class="gold-box"><b>Buy your reference bottle.</b> Pick up a 1 litre bottle of the liquid you want to match — Surf Excel Matic or Ariel Matic. It costs about ₹200 and it becomes your physical viscosity standard. Pour yours and theirs side by side down a tilted glass and match the flow. That is a more reliable target than any number I can give you without a viscometer.</div>
+  </section>
+
+  <section id="sec-ingredients">
+    <div class="sec-head"><span class="sec-num">03</span><h2>Ingredients</h2></div>
+    <p class="sec-note">Everything is <strong>weighed in grams</strong> — do not measure by volume.</p>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>Ingredient</th><th>Quantity</th><th>Purpose</th></tr></thead>
+        <tbody id="ing-body"></tbody>
+      </table>
+    </div>
+    <div class="note-box"><b>On the CO₂:</b> neutralising the citric acid releases about <span id="co2-note">—</span> of carbon dioxide, and roughly <span id="co2-mass">—</span> of the charged mass leaves as gas. That is why you top up to the exact final weight on the scale at Step 13, never to a volume mark.</div>
+  </section>
+
+  <section id="sec-equipment">
+    <div class="sec-head"><span class="sec-num">04</span><h2>Equipment</h2></div>
+    <div class="tbl-scroll">
+      <table>
+        <tbody>
+          <tr><td>Mixing vessel</td><td class="amt" id="eq-vessel">—</td><td>Food-grade HDPE/PP or stainless, wide-mouthed. <strong>Sized by gas headspace, not liquid volume</strong></td></tr>
+          <tr><td>Digital scale</td><td class="amt">0.1 g / 5 kg</td><td>Everything is weighed, including the water and the final top-up</td></tr>
+          <tr><td>pH meter</td><td class="amt">8.2–8.5</td><td>Pocket meter with ATC, calibrated pH 7 and pH 10 the same day. Strips read poorly in surfactant solutions</td></tr>
+          <tr><td>Thermometer</td><td class="amt">0–100 °C</td><td>Step 1 heat treatment and the HEC dispersion window</td></tr>
+          <tr><td>Flat-blade paddle</td><td class="amt">—</td><td><strong>Brisk</strong> stirring at Step 4, <strong>slow and one direction</strong> from Step 8 onward</td></tr>
+          <tr><td>Fine sieve or flour shaker</td><td class="amt">—</td><td>For sprinkling the HEC. Tipping it in from the bag is how you get lumps</td></tr>
+          <tr><td>Isopropyl alcohol</td><td class="amt">~100 ml</td><td>Sanitising the vessel, paddle, funnel and bottles before every batch</td></tr>
+          <tr><td>Reference bottle</td><td class="amt">1 L</td><td>Surf Excel Matic or similar — your physical viscosity standard</td></tr>
+          <tr><td>Clear test bottle</td><td class="amt">250–500 ml</td><td>24-hour hold-back sample</td></tr>
+          <tr><td>Storage bottles</td><td class="amt" id="eq-bottles">—</td><td>Natural or white HDPE with a marked 60 ml dosing cap. Not PET, not glass</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="sec-procedure">
+    <div class="sec-head"><span class="sec-num">05</span><h2>Step-by-Step Procedure</h2></div>
+    <p class="sec-note">Each step carries its own quantities and timing — read straight down, no flipping back to the tables.</p>
+    <div class="steps" id="steps-body"></div>
+    <div class="gold-box"><b>The trick that makes this work:</b> HEC is added while the batch is still acidic from the citric acid, where it wets out without hydrating. The bicarbonate then raises the pH and the HEC hydrates in place, already fully dispersed. That is why the order is citric acid → HEC → bicarbonate and not any other sequence.</div>
+  </section>
+
+  <section id="sec-judge">
+    <div class="sec-head"><span class="sec-num">06</span><h2>Judging The Batch</h2></div>
+    <div class="tbl-scroll">
+      <table>
+        <thead><tr><th>Check</th><th>Fail</th><th>Pass</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Viscosity</strong><br><span style="color:var(--ink-soft);font-size:12px">Against your reference bottle, both at room temperature</span></td><td>Runs like water, or clings to the vessel wall and will not level</td><td>Matches the reference down a tilted glass. Ribbons off a spoon and levels in 2–3 seconds</td></tr>
+          <tr><td><strong>pH</strong><br><span style="color:var(--ink-soft);font-size:12px">Neat, 25 °C, calibrated meter</span></td><td>Below 8.0 or above 8.8</td><td><span class="amt">8.2–8.5</span> — record it on the batch sheet</td></tr>
+          <tr><td><strong>Clarity</strong><br><span style="color:var(--ink-soft);font-size:12px">After the overnight rest</span></td><td>Lumps, fish-eyes, gel specks, or a foam head still sitting on top</td><td>Clear to slightly hazy, completely smooth, no suspended particles</td></tr>
+          <tr><td><strong>Dispersion</strong><br><span style="color:var(--ink-soft);font-size:12px">1 teaspoon into 500 ml cold water</span></td><td>Gel blobs that sit undissolved after 30 seconds</td><td>Disperses in 5–10 seconds with gentle stirring, no streaks</td></tr>
+          <tr><td><strong>Final weight</strong><br><span style="color:var(--ink-soft);font-size:12px">On the scale, not a volume mark</span></td><td>More than ±0.5% off target</td><td><span class="amt" id="judge-weight">—</span> exactly</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gold-box"><b>Too thick?</b> Add RO water <span id="fix-water">—</span> at a time, stir gently, wait two minutes and check again. Easy, and fully reversible. <b>Too thin?</b> Do not tip dry HEC into the finished batch — it will lump. Make a slurry: <span id="fix-hec">—</span> of HEC stirred into <span id="fix-slurry">—</span> of warm RO water until smooth, then fold that into the batch and leave it 30 minutes to hydrate.</div>
+    <div class="warn-box"><b>The dispersion check matters more here than it did in Rev 5.1.</b> A thickened product that does not break up fast enough can leave gel on the cloth in a short wash cycle — which is detergent residue, exactly what this formula exists to avoid. If it fails that check, thin the batch down rather than shipping it.</div>
+  </section>
+
+  <section id="sec-dosage">
+    <div class="sec-head"><span class="sec-num">07</span><h2>Dosage &amp; Usage</h2></div>
+    <p class="sec-note">Unchanged from Rev 5.1 — same actives, same builder, same pH. The HEC does not affect cleaning. Use the marked cap; a thick liquid is easier to over-pour, not harder.</p>
+    <div class="dose-grid" id="dose-body"></div>
+    <div class="tbl-scroll" style="margin-top:16px">
+      <table>
+        <thead><tr><th>Method</th><th>Wash liquor</th><th>Dose</th></tr></thead>
+        <tbody>
+          <tr><td>Front-load, full drum (3–4 kg microfiber)</td><td>12–18 L</td><td class="amt">50–60 ml</td></tr>
+          <tr><td>Front-load, half drum (1–2 kg)</td><td>8–12 L</td><td class="amt">30–40 ml</td></tr>
+          <tr><td>Top-load, <strong>medium</strong> water level</td><td>30–35 L</td><td class="amt">90–110 ml</td></tr>
+          <tr><td>Bucket soak or hand wash</td><td>per 10 L</td><td class="amt">30–40 ml</td></tr>
+          <tr><td>Commercial washer-extractor, 10 kg</td><td>~50 L</td><td class="amt">150–180 ml</td></tr>
+          <tr><td>Pre-soak — wax, dressing, heavy grease</td><td>per 10 L</td><td class="amt">100 ml</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Wash conditions — as important as the dose</h3>
+    <ul class="compact-list">
+      <li><strong>40 °C maximum.</strong> Above this, polyamide softens and the split-fibre structure starts to close.</li>
+      <li><strong>Two rinses minimum.</strong> Rinsing is where residue is actually controlled.</li>
+      <li><strong>Drum no more than two-thirds full.</strong> Microfiber is bulky and light; a packed drum rinses badly.</li>
+      <li><strong>Medium spin.</strong> High spin compacts and crease-sets the fibre.</li>
+      <li><strong>For bucket washing, pre-dilute.</strong> Stir the dose into a mug of warm water first, then add that to the bucket. A thick liquid dropped straight into cold water takes longer to disperse.</li>
+      <li><strong>Line dry in shade</strong>, or lowest dryer heat with the load pulled while still slightly damp. Dryer heat is the single largest cause of permanently hard towels.</li>
+      <li><strong>Final rinse in RO water where you can manage it.</strong> The cheapest improvement to towel softness available to you.</li>
+      <li><strong>Segregate towels into three categories</strong> — paint and glass; interior and general; wheels, tyres and engine.</li>
+    </ul>
+    <div class="warn-box"><b>Never:</b> fabric softener or dryer sheets (permanently destroys absorbency) · chlorine bleach (destroys the polyamide component) · washing microfiber together with cotton (lint lodges permanently in the split fibres).</div>
+  </section>
+
+  <section id="sec-trouble">
+    <div class="sec-head"><span class="sec-num">08</span><h2>Troubleshooting</h2></div>
+    <div>
+      <div class="trouble-row"><div class="prob">Lumps or fish-eyes that will not disperse</div><div class="sol">HEC was tipped in rather than sprinkled, or the water was too hot at Step 4. Keep it at 35–40 °C and sprinkle through a sieve over 3–4 minutes into a briskly stirred vortex. Existing lumps will not break up by stirring — strain them out through a 200-mesh nylon sieve and accept a slightly thinner batch.</div></div>
+      <div class="trouble-row"><div class="prob">Batch never thickened</div><div class="sol">Three usual causes, in order: wrong grade dose for the HEC you have (recheck the bag against the grade table), not enough hydration time at Step 6 (give it the full 45 minutes), or the pH never came up (check it reads above 7 before you move on). HEC only hydrates once the pH rises.</div></div>
+      <div class="trouble-row"><div class="prob">Far too thick, like paste</div><div class="sol">Wrong grade selected — you have a higher-viscosity HEC than you thought. Add RO water in small increments, stirring gently and waiting two minutes between additions. Fully recoverable. Note the final weight and recalculate your real HEC percentage for next time.</div></div>
+      <div class="trouble-row"><div class="prob">Thick but full of trapped air, looks cloudy</div><div class="sol">Expected if you stirred hard after Step 8. A thickened batch holds air far longer than a thin one — that is why the rest is overnight rather than 4–6 hours. If it is still cloudy after 24 hours, it will clear over another day. Not a failure.</div></div>
+      <div class="trouble-row"><div class="prob">Thickened well, then went thin after a week</div><div class="sol">Microbial attack on the cellulose. HEC is a carbon source and Rev 5.2 has no preservative — this is the known trade. Discard it, shorten the batch cycle, and get the BIT preservative, which takes the use-by from 4 weeks to over a year for ₹0.90 per kg.</div></div>
+      <div class="trouble-row"><div class="prob">Vessel foamed over during bicarbonate addition</div><div class="sol">Added too fast. Six to eight portions, waiting for fizzing to subside between each. The batch has now lost material and will read short on weight and wrong on pH — start again rather than correcting it.</div></div>
+      <div class="trouble-row"><div class="prob">pH reads below 8.0</div><div class="sol">Under-neutralised citric acid. Add sodium bicarbonate in 0.5 g per kg of batch increments, letting fizzing stop between each. Below 7.5, discard. Never adjust upward with washing soda or caustic — above pH 9 without a dispersant, hardness precipitates onto the fibres and the towels come out stiff.</div></div>
+      <div class="trouble-row"><div class="prob">Gel blobs left on the towels after washing</div><div class="sol">The batch is too thick to disperse in a short cycle, or the team is dosing it neat into cold water. Thin the batch, and have them pre-dilute the dose in warm water for bucket washing. This is residue on the cloth, so do not let it ride.</div></div>
+    </div>
+  </section>
+
+  <section id="sec-storage">
+    <div class="sec-head"><span class="sec-num">09</span><h2>Storage, Hygiene &amp; Safety</h2></div>
+    <div class="warn-box" style="margin-top:0"><b>The use-by is now 4 weeks, not 10.</b> Rev 5.2 still has no preservative — sodium benzoate and potassium sorbate are chemically inert above pH 6 — and HEC is a cellulose, which spoilage organisms feed on readily. Adding a thickener to an unpreserved product shortens its life. Make small batches often, and treat the date on the label as a hard limit.</div>
+    <div class="warn-box"><b>BHT is not a preservative. Do not use it here.</b> The names are one letter apart and the chemicals are unrelated.<br><br>
+      <b>BHT</b> — butylated hydroxytoluene — is an <em>antioxidant</em>. It stops fats and oils going rancid. It has essentially no activity against bacteria, yeast or mould, and it is oil-soluble, so in a water-based product it would not even distribute properly. There is nothing in this formula that oxidises, so it would do nothing at all.<br><br>
+      <b>BIT</b> — benzisothiazolinone — is an <em>antimicrobial preservative</em>, effective from pH 4 to 12, which is why it is the right choice where benzoate and sorbate are chemically dead.<br><br>
+      The real risk is not that BHT is useless. It is that you would label the product 12 months believing it was protected, and ship a batch that spoils in someone else's store.</div>
+    <div class="gold-box"><b>Worth ordering now:</b> 250 g of BIT 20% costs about ₹300 and preserves 250 kg of product. At 0.5 g per kg of batch, added cold at the end, it takes the use-by from 4 weeks to over a year. Ask for <strong>BIT only, not a BIT/MIT blend</strong> — methylisothiazolinone is a considerably stronger skin sensitiser. Until it arrives, run 1–2 kg batches on a 4-week cycle and the short shelf life costs you nothing.</div>
+    <div class="note-box"><b>Why not something else from the shelf?</b> Most common preservatives fail at pH 8.3. Benzoate and sorbate are inert above pH 6. Kathon-type CMIT/MIT degrades above about pH 8.5. Bronopol breaks down above pH 8. Phenoxyethanol works across the range but is weak against the <em>Pseudomonas</em> that RO water carries, and needs 1% to do anything. Alkaline stability is exactly why BIT is the standard answer here, and there is no good stand-in for it in your store.</div>
+    <h3>The hygiene protocol</h3>
+    <ol class="compact-list" style="list-style:none">
+      <li><strong>Make only what you will use in 4 weeks.</strong> For most operations that means 1–2 kg at a time.</li>
+      <li><strong>Sanitise everything with IPA</strong> before every batch — vessel, paddle, sieve, funnel, bottles.</li>
+      <li><strong>Use freshly drawn RO water</strong>, heat-treated at 65–70 °C as in Step 1. Stored RO permeate is a known bacterial reservoir.</li>
+      <li><strong>Never top up a part-used bottle</strong> from a new batch, and never return decanted product to the bottle.</li>
+      <li><strong>Label every container with a use-by date</strong> and honour it.</li>
+      <li><strong>Inspect before every use.</strong> Thinning, haze, ropiness, sediment or an off-odour all mean discard the container. A thickened product going thin is the first sign of spoilage.</li>
+    </ol>
+    <h3>Storage</h3>
+    <ul class="compact-list">
+      <li>Below 30 °C, out of direct sunlight, tightly capped, containers filled close to full.</li>
+      <li>Natural or white HDPE with a marked 60 ml dosing cap.</li>
+      <li>Rinse jars and utensils immediately after use — HEC and surfactant dry into a film that is hard to remove once set.</li>
+      <li>Keep this equipment dedicated to this formula line, and never let it cross over with anything that has touched bleach.</li>
+    </ul>
+    <div class="warn-box">
+      <b>Safety:</b> pH 8.3 with 7.35% active surfactant is a mild eye and skin irritant — gloves from Step 8, eye protection during the bicarbonate addition. Step 5 releases carbon dioxide; mix in a ventilated area. Dry HEC powder is a slip hazard on a wet floor and should not be inhaled — sprinkle it low and slowly. Isopropyl alcohol is flammable and is a cleaning agent here, not an ingredient. Do not mix with bleach. Formulated for synthetic microfiber only — not for cotton, wool or silk. Keep out of reach of children and pets.
+    </div>
+    <div class="note-box"><b>One thing still to verify:</b> HEC is a nonionic cellulose ether and at this dose the wash liquor carries roughly 12 ppm of it, so deposition on polyester should be negligible. Should be is not the same as is. Run the water-droplet test on a washed, dried towel — a droplet should sink in under 2 seconds. If absorption slows after Rev 5.2 has been in use for a few weeks, the HEC is the first suspect.</div>
+  </section>
+
+</main>
+
+<footer>ECOVEX · EAZY SERVICES — INTERNAL MANUFACTURING REFERENCE — REV 5.3 — MICROFIBER ONLY</footer>
+</div>
+
+<script>
+var base = {
+  waterStart: 700,
+  citric:     26.0,
+  bicarb:     44.0,
+  edta:        2.5,
+  sles:       90.0,
+  capb:       25.0,
+  poly:        3.0,
+  tto:         0.5,
+  bit:         0.5,
+  co2:        18.0,
+  sg:          1.04
+};
+var GRADES = {
+  you:{pct:0.90, name:'your tested HEC'},
+  hh: {pct:0.60, name:'HHR / HHX / 100,000'},
+  h:  {pct:0.80, name:'HR / HBR / 60–80,000'},
+  g:  {pct:1.30, name:'GR / 30,000'},
+  m:  {pct:2.20, name:'MR / 10,000'},
+  l:  {pct:3.20, name:'LR / low viscosity'}
+};
+var state = {kg:1, grade:'you'};
+
+function fmt(n, dp){
+  if (dp === undefined) dp = 1;
+  var p = Math.pow(10, dp);
+  return (Math.round(n * p) / p).toLocaleString('en-IN');
+}
+function r(n, step){ return Math.round(n / step) * step; }
+
+function render(){
+  var kg = state.kg;
+  var hecPct = GRADES[state.grade].pct;
+  var hecG = hecPct * 10 * kg;            // % of 1000 g per kg
+  var totalG = kg * 1000;
+  var yieldMl = Math.round(totalG / base.sg);
+  var startW = r(base.waterStart * kg, 5);
+  var solids = (base.citric + base.bicarb + base.edta + base.sles + base.capb) * kg + hecG;
+  var topUp = totalG - startW - solids + base.co2 * kg;
+  var vessel = Math.ceil((yieldMl / 1000) * 2.5 * 10) / 10;
+  var co2L = Math.round(kg * 10);
+
+  // ---- Ingredients ----
+  var rows = [
+    ['RO / distilled water', '~' + fmt(startW,0) + ' g to start, topped up to exactly ' + fmt(totalG,0) + ' g', 'Carrier. Fresh-drawn and heat-treated — see Step 1', false],
+    ['Citric acid, anhydrous', fmt(base.citric*kg) + ' g', 'Builder precursor. Also holds the batch acidic so the HEC disperses without hydrating', false],
+    ['Hydroxyethyl cellulose (HEC) <span class="new-tag">new in 5.2</span>', fmt(hecG) + ' g  <span style="font-weight:400;color:var(--ink-soft)">(' + fmt(hecPct,2) + '%)</span>', 'Thickener. Quantity shown is for grade ' + GRADES[state.grade].name, true],
+    ['Sodium bicarbonate', fmt(base.bicarb*kg) + ' g', 'Neutraliser + buffer. Sets pH 8.2–8.5 and triggers the HEC to hydrate', false],
+    ['Disodium EDTA', fmt(base.edta*kg) + ' g', 'Transition-metal chelant. Added after the buffer', false],
+    ['SLES 70%', fmt(base.sles*kg) + ' g', 'Primary surfactant — 6.3% active', false],
+    ['Cocamidopropyl Betaine 30%', fmt(base.capb*kg) + ' g', 'Co-surfactant — hardness tolerance, soil suspension', false],
+    ['Polysorbate 20 <span class="opt-tag">optional</span>', fmt(base.poly*kg) + ' g', 'Solubiliser — only if you keep the tea tree oil', false],
+    ['Tea Tree Oil <span class="opt-tag">optional</span>', fmt(base.tto*kg,2) + ' g', 'Scent only. Removing it is still the recommendation', false],
+    ['BIT 20% preservative <span class="opt-tag">when it arrives</span>', fmt(base.bit*kg,2) + ' g', 'Benzisothiazolinone. Takes the use-by from 4 weeks to over a year. Add cold, at Step 12. <strong>BHT is not a substitute — see section 09</strong>', false]
+  ];
+  document.getElementById('ing-body').innerHTML = rows.map(function(x){
+    return '<tr' + (x[3] ? ' class="hec-row"' : '') + '><td>' + x[0] + '</td><td class="amt">' + x[1] + '</td><td>' + x[2] + '</td></tr>';
+  }).join('') +
+    '<tr class="total-row"><td>Total finished batch</td><td class="amt">' + fmt(totalG,0) + ' g ≈ ' + fmt(yieldMl,0) + ' ml</td><td>~' + fmt(base.co2*kg,0) + ' g leaves as CO₂ during Step 5</td></tr>';
+
+  document.getElementById('co2-note').textContent = 'about ' + co2L + ' litres';
+  document.getElementById('co2-mass').textContent = fmt(base.co2*kg,0) + ' g';
+  document.getElementById('judge-weight').textContent = fmt(totalG,0) + ' g';
+  document.getElementById('fix-water').textContent = fmt(Math.max(5, 5*kg),0) + ' g';
+  document.getElementById('fix-hec').textContent = fmt(0.5*kg,1) + ' g';
+  document.getElementById('fix-slurry').textContent = fmt(20*kg,0) + ' g';
+
+  // ---- Glance ----
+  document.getElementById('g-yield').innerHTML  = fmt(totalG,0) + ' <small>g · ' + fmt(yieldMl,0) + ' ml</small>';
+  document.getElementById('g-hec').innerHTML    = fmt(hecG) + ' <small>g · ' + fmt(hecPct,2) + '%</small>';
+  document.getElementById('g-active').innerHTML = kg <= 2 ? '~55 <small>min</small>' : '~70 <small>min</small>';
+  document.getElementById('g-vessel').innerHTML = fmt(vessel) + ' L <small>minimum</small>';
+  document.getElementById('eq-vessel').innerHTML = fmt(vessel) + ' L minimum (2.5× batch volume)';
+  document.getElementById('eq-bottles').textContent = kg <= 1 ? '1 × 1 L bottle' : Math.ceil(yieldMl/1000) + ' × 1 L, or one 5 L jerrycan';
+
+  // ---- Steps ----
+  var steps = [
+    ['Heat-treat the water','Charge ~' + fmt(startW,0) + ' g RO water and hold at 65–70 °C for 10 minutes. Hygiene step — Rev 5.2 has no preservative and HEC is something spoilage organisms feed on.','65–70 °C','5 min','10 min','Held at temp',false,false],
+    ['Cool to 35–40 °C','Cooler than Rev 5.1 called for. HEC hydrates too fast in hot water and lumps.','→ 35–40 °C','—','15–20 min','35–40 °C',false,false],
+    ['Dissolve the citric acid','Add ' + fmt(base.citric*kg) + ' g citric acid. Stir until completely dissolved and clear. The batch is now around pH 2.5, which is what stops the HEC hydrating in the next step.','35–40 °C','3 min','2 min','Clear, no crystals',false,false],
+    ['Sprinkle in the HEC','Stir briskly to make a vortex, then sprinkle ' + fmt(hecG) + ' g HEC through a sieve over 3–4 minutes — never tip it in from the bag. Keep stirring briskly for 10 minutes. No surfactant is in yet, so brisk is correct here. <strong>The batch will stay thin. That is expected.</strong>','35–40 °C','13–14 min','—','Dispersed, no lumps',false,true],
+    ['Neutralise — bicarbonate, slowly','Add ' + fmt(base.bicarb*kg) + ' g sodium bicarbonate in 6–8 portions, waiting for fizzing to subside between each. About ' + co2L + ' litres of CO₂ comes off. The rising pH is what triggers the HEC to hydrate.','35–40 °C','15–20 min','—','Fizzing stops',true,false],
+    ['Hydration and degas hold','Leave it 30–45 minutes, stirring gently every 10 minutes. <strong>The batch thickens during this hold</strong> — do not judge the viscosity before it is over. Move on only when both are true: no bubbles rising, and the viscosity has stopped climbing.','35–40 °C','3 min','30–45 min','Thickened, no bubbles',true,true],
+    ['Add the chelator','Add ' + fmt(base.edta*kg) + ' g disodium EDTA. Stir until fully dissolved.','30–35 °C','3 min','2 min','Clear, no clumps',false,false],
+    ['Add SLES','Add ' + fmt(base.sles*kg) + ' g SLES 70% slowly down the vessel wall. <strong>Slow paddle, one direction, from here to the end.</strong> It takes more effort to fold into a thickened base — go slowly anyway.','30–35 °C','6–8 min','3 min','Uniform, no streaks',false,false],
+    ['Add CAPB','Add ' + fmt(base.capb*kg) + ' g cocamidopropyl betaine. Slow paddle.','30–35 °C','4 min','2 min','Uniform',false,false],
+    ['Tea tree premix (optional)','If keeping scent: premix ' + fmt(base.tto*kg,2) + ' g tea tree oil into ' + fmt(base.poly*kg) + ' g polysorbate 20 in a cup until clear, then fold in. Never add the oil neat.','<30 °C','2 + 2 min','—','No floating oil',false,false],
+    ['Cool the batch','Bring it below 30 °C before the preservative and the final top-up.','→ 30 °C','—','30–45 min','Below 30 °C',false,false],
+    ['Add preservative (when it arrives)','If you have BIT 20% — benzisothiazolinone: add ' + fmt(base.bit*kg,2) + ' g and stir gently. If you do not, skip this step and set the use-by to 4 weeks. <strong>Do not substitute BHT. It is an antioxidant, not a preservative, and will leave the batch unprotected.</strong>','<30 °C','2 min','—','Uniform',true,false],
+    ['Top up to exact weight','Add RO water to exactly ' + fmt(totalG,0) + ' g on the scale — about ' + fmt(topUp,0) + ' g. Fold in gently. Weight, never a volume mark.','<30 °C','4 min','—',fmt(totalG,0) + ' g exactly',false,false],
+    ['Check and record pH','Measure neat at 25 °C with a calibrated meter. Record it on the batch sheet. If low, add bicarbonate in 0.5 g per kg increments — never washing soda or caustic.','25 °C','2 min','—','pH 8.2–8.5',true,false],
+    ['Match the reference bottle','Pour your batch and the Surf Excel Matic reference side by side down a tilted glass. Too thick: add RO water ' + fmt(Math.max(5,5*kg),0) + ' g at a time, two minutes apart. Too thin: use the slurry fix in section 06.','Room temp','5–10 min','—','Matches reference',false,true],
+    ['Rest overnight','Cover and leave undisturbed. A thickened batch holds entrained air far longer than a thin one — four to six hours is not enough for Rev 5.2.','Ambient','—','12–16 h','Clear, no foam head',false,false],
+    ['Hold-back sample','Draw 250–500 ml into a clear bottle and hold it before bottling the rest. Check it for thinning as well as separation.','Ambient','2 min','24 h','No change',false,false],
+    ['Bottle and label','Fill IPA-sanitised HDPE containers. Label with batch number, HEC grade used, date, and the use-by date — <strong>manufacture plus 4 weeks</strong> without preservative, or plus 12 months with BIT.','Ambient','10–15 min','—','Sealed, dated, labelled',true,false]
+  ];
+  document.getElementById('steps-body').innerHTML = steps.map(function(s,i){
+    var cls = 'step' + (s[6] ? ' critical' : '') + (s[7] ? ' hec' : '');
+    return '<div class="' + cls + '"><div class="step-num">' + (i+1) + '</div>' +
+      '<div class="step-body"><p><strong>' + s[0] + '.</strong> ' + s[1] + '</p>' +
+      '<div class="step-meta"><span><b>Temp:</b> ' + s[2] + '</span><span><b>Active:</b> ' + s[3] +
+      '</span><span><b>Hold:</b> ' + s[4] + '</span><span class="target-chip">Target: ' + s[5] + '</span></div></div></div>';
+  }).join('');
+
+  // ---- Dosage cards ----
+  var fl = [Math.floor(yieldMl/60), Math.floor(yieldMl/50)];
+  var tl = [Math.floor(yieldMl/110), Math.floor(yieldMl/90)];
+  var bk = [Math.floor(yieldMl/40), Math.floor(yieldMl/30)];
+  document.getElementById('dose-body').innerHTML =
+    '<div class="dose-card"><h4>Front-Load Machine</h4><div class="big">50–60 ml / load</div><p>' + fl[0] + '–' + fl[1] + ' loads from this batch. Into the detergent drawer. Delicate or synthetics cycle, 40 °C max, two rinses.</p></div>' +
+    '<div class="dose-card"><h4>Top-Load Machine</h4><div class="big">90–110 ml / load</div><p>' + tl[0] + '–' + tl[1] + ' loads from this batch. Use the <strong>medium</strong> water level — full level just dilutes the chemistry.</p></div>' +
+    '<div class="dose-card"><h4>Bucket or Hand Wash</h4><div class="big">30–40 ml / 10 L</div><p>' + bk[0] + '–' + bk[1] + ' buckets from this batch. <strong>Pre-dilute in a mug of warm water first.</strong> Soak 20–30 min, rinse twice.</p></div>';
+
+  // ---- Button state ----
+  document.querySelectorAll('.qty-btn').forEach(function(b){
+    b.setAttribute('aria-pressed', Number(b.dataset.kg) === state.kg ? 'true' : 'false');
+  });
+  document.querySelectorAll('.grade-btn').forEach(function(b){
+    b.setAttribute('aria-pressed', b.dataset.g === state.grade ? 'true' : 'false');
+  });
+}
+
+document.getElementById('selector').addEventListener('click', function(e){
+  var btn = e.target.closest('.qty-btn');
+  if (!btn) return;
+  state.kg = Number(btn.dataset.kg);
+  render();
+});
+document.getElementById('grades').addEventListener('click', function(e){
+  var btn = e.target.closest('.grade-btn');
+  if (!btn) return;
+  state.grade = btn.dataset.g;
+  render();
+});
+
+render();
+</script>
+
+</body></html>
