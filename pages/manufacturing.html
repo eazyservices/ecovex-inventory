@@ -99,7 +99,7 @@ async function loadFormulasForShoppingList() {
     <div class="qty-row">
       <label style="flex-direction:row;align-items:center;gap:8px;font-weight:600">
         <input type="checkbox" class="shop-select" data-formula-id="${f.id}">
-        ${escapeHtml(f.solutions?.name || 'Unknown solution')} <span class="empty">— ${escapeHtml(f.name)}</span>
+        <span>${escapeHtml(f.solutions?.name || 'Unknown solution')} <span class="empty">— ${escapeHtml(f.name)}${f.version ? ' · ' + escapeHtml(f.version) : ''}</span></span>
       </label>
       <input type="number" class="shop-litres" data-formula-id="${f.id}" min="0" step="0.1" value="1">
       <span class="empty">Litres</span>
